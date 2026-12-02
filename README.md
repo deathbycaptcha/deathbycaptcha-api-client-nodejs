@@ -67,6 +67,7 @@ client.decode({captcha: 'path/to/captcha.jpg'}, (captcha) => {
     - [Featured Sample: Puppeteer reCAPTCHA v2](#-featured-sample-puppeteer-recaptcha-v2)
     - [Example: n8n workflow](#-example-n8n-workflow)
     - [Example: Cypress test](#-example-cypress-test)
+    - [Example: WebdriverIO test](#-example-webdriverio-test)
     - [reCAPTCHA Image-Based API — Deprecated (Types 2 & 3)](#recaptcha-image-based-api--deprecated-types-2--3)
     - [reCAPTCHA Token API (v2 & v3)](#recaptcha-token-api-v2--v3)
     - [reCAPTCHA v2 API FAQ](#recaptcha-v2-api-faq)
@@ -745,6 +746,31 @@ npx cypress run --project examples/cypress
 
 See the setup, the commands and the limits in
 [examples/cypress/README.md](examples/cypress/README.md).
+
+---
+
+<a id="-example-webdriverio-test"></a>
+### 🕷️ Example: WebdriverIO test
+
+`examples/webdriverio/` solves a CAPTCHA from a WebdriverIO test through
+DeathByCaptcha. The solve runs in the worker process, so the credentials
+never reach the page and the token is returned to the test instead of
+printed.
+
+- Commands: `browser.dbcSolveRecaptchaV2`, `browser.dbcSolveRecaptchaV3`,
+  `browser.dbcSolveTurnstile`, `browser.dbcSolveImage`, `browser.dbcBalance`.
+- The sample spec solves Google's reCAPTCHA demo and submits it, the same
+  steps as the Playwright, Puppeteer and Cypress samples here.
+- Runs on WebdriverIO v9: version 10 needs Node 22 and this repository
+  supports Node 20.
+
+```bash
+npm install
+npx wdio run examples/webdriverio/wdio.conf.js
+```
+
+See the setup, the commands and the limits in
+[examples/webdriverio/README.md](examples/webdriverio/README.md).
 
 ---
 

@@ -15,12 +15,13 @@
     "test": "echo \"Use npm run test:integration\"",
     "test:unit": "jest --runInBand",
     "test:coverage": "jest --coverage --runInBand",
-    "test:integration": "npm run test:integration:api && npm run test:integration:selenium && npm run test:integration:playwright && npm run test:integration:puppeteer && npm run test:integration:cypress",
+    "test:integration": "npm run test:integration:api && npm run test:integration:selenium && npm run test:integration:playwright && npm run test:integration:puppeteer && npm run test:integration:cypress && npm run test:integration:webdriverio",
     "test:integration:api": "node tests/integration/api.basic.integration.test.js",
     "test:integration:npm": "node tests/integration/api.npm.integration.test.js",
     "test:integration:selenium": "node tests/integration/selenium.integration.test.js",
     "test:integration:playwright": "node tests/integration/playwright.integration.test.js",
     "test:integration:puppeteer": "node tests/integration/puppeteer.integration.test.js",
+    "test:integration:webdriverio": "node tests/integration/webdriverio.integration.test.js",
     "test:integration:cypress": "node tests/integration/cypress.integration.test.js"
   },
   "jest": {
@@ -48,11 +49,15 @@
     "form-data": "^2.3.2"
   },
   "devDependencies": {
+    "@wdio/cli": "^9.32.0",
+    "@wdio/local-runner": "^9.32.0",
+    "@wdio/mocha-framework": "^9.32.0",
+    "@wdio/spec-reporter": "^9.32.0",
     "cypress": "^15.21.2",
     "jest": "^29.7.0",
-    "selenium-webdriver": "^4.41.0",
     "playwright": "^1.52.0",
-    "puppeteer": "^25.18.1"
+    "puppeteer": "^25.18.1",
+    "selenium-webdriver": "^4.41.0"
   },
   "directories": {
     "example": "examples",

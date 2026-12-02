@@ -3,6 +3,9 @@
 ## Unreleased
 
 ### Added
+- WebdriverIO example (`examples/webdriverio/`) with the service, the
+  commands, a spec that solves Google's reCAPTCHA demo, unit tests, a
+  live test and its CI workflow.
 - Cypress example (`examples/cypress/`) with the task layer, the
   `cy.dbc*` commands, a spec that solves Google's reCAPTCHA demo, unit
   tests, a live test and its CI workflow.
