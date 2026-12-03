@@ -3,6 +3,9 @@
 ## Unreleased
 
 ### Added
+- Crawlee example (`examples/crawlee/`) with the solvers, a crawler
+  built on the navigation hooks, unit tests, a live test and its CI
+  workflow.
 - WebdriverIO example (`examples/webdriverio/`) with the service, the
   commands, a spec that solves Google's reCAPTCHA demo, unit tests, a
   live test and its CI workflow.

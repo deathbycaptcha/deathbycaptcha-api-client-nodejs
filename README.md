@@ -68,6 +68,7 @@ client.decode({captcha: 'path/to/captcha.jpg'}, (captcha) => {
     - [Example: n8n workflow](#-example-n8n-workflow)
     - [Example: Cypress test](#-example-cypress-test)
     - [Example: WebdriverIO test](#-example-webdriverio-test)
+    - [Example: Crawlee crawler](#-example-crawlee-crawler)
     - [reCAPTCHA Image-Based API — Deprecated (Types 2 & 3)](#recaptcha-image-based-api--deprecated-types-2--3)
     - [reCAPTCHA Token API (v2 & v3)](#recaptcha-token-api-v2--v3)
     - [reCAPTCHA v2 API FAQ](#recaptcha-v2-api-faq)
@@ -771,6 +772,34 @@ npx wdio run examples/webdriverio/wdio.conf.js
 
 See the setup, the commands and the limits in
 [examples/webdriverio/README.md](examples/webdriverio/README.md).
+
+---
+
+<a id="-example-crawlee-crawler"></a>
+### 🕸️ Example: Crawlee crawler
+
+`examples/crawlee/` solves a CAPTCHA from a [Crawlee](https://crawlee.dev)
+crawler through DeathByCaptcha, from the navigation hooks: the
+post-navigation hook detects the widget, buys the token and hands it to
+the page, and the handler reads the result.
+
+- Hooks: `preNavigationHooks` blocks the static assets,
+  `postNavigationHooks` runs the CAPTCHA walk, `requestHandler` pushes
+  the outcome to the dataset.
+- One token per URL and `maxRequestRetries: 1`, so a retry never pays
+  for the same solve twice.
+- The sample crawler solves Google's reCAPTCHA demo, the same steps as
+  the Playwright, Puppeteer, Cypress and WebdriverIO samples here.
+- Runs on Crawlee v3: version 4 needs Node 22.15 and this repository
+  supports Node 20.
+
+```bash
+npm install
+node examples/crawlee/crawler.js
+```
+
+See the setup, the hooks and the limits in
+[examples/crawlee/README.md](examples/crawlee/README.md).
 
 ---
 
