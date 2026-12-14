@@ -4,9 +4,8 @@
 
 ### Added
 - Stealth + Turnstile sample (`examples/puppeteer/stealth_turnstile.js`)
-  with `puppeteer-extra-plugin-stealth`, unit tests, a live test against
-  the demo with server-side validation and a step in the Puppeteer CI
-  workflow.
+  with `puppeteer-extra-plugin-stealth`, unit tests and a live test that
+  reads the target page from `DBC_TURNSTILE_URL`.
 - Crawlee example (`examples/crawlee/`) with the solvers, a crawler
   built on the navigation hooks, unit tests, a live test and its CI
   workflow.
@@ -23,6 +22,8 @@
 
 ### Fixed
 - The Playwright reCAPTCHA v2 sample no longer prints the solved token.
+- The per-type Turnstile example uses generic placeholders instead of one
+  particular demo page.
 
 ## 4.7.1 - 2026-03-11
 

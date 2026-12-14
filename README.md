@@ -708,10 +708,9 @@ It launches `puppeteer-extra` with `puppeteer-extra-plugin-stealth`, reads the
 `data-sitekey` off the widget, requests a Cloudflare Turnstile token with
 `turnstile_params` (`type=12`), writes it into
 `input[name="cf-turnstile-response"]` and submits the form the page already
-has. The demo is Cloudflare's own and uses its testing keys: the widget
-issues its own placeholder token and the demo's validation always passes, so
-the run proves the solve, the injection and the submit; a production key
-validates for real.
+has. Point `DBC_TURNSTILE_URL` at the page with the widget; the public
+sample ships a placeholder. It reports success when the page answers without
+a failure marker and the token sent in the form is the solved one.
 
 Quick run:
 

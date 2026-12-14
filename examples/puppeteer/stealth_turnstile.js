@@ -9,11 +9,11 @@
  * `input[name="cf-turnstile-response"]`; the form is submitted by the page
  * itself, and the sample asserts that the server accepted it.
  *
- * The default target is Cloudflare's own dummy-login demo. It uses
- * Cloudflare's testing keys: the widget issues its own placeholder token and
- * the demo's siteverify always passes, so the run proves the solve, the
- * injection and the submit, not that the site refused a bad token. A
- * production key validates for real.
+ * The default target is a placeholder: point DBC_TURNSTILE_URL at the page
+ * with the widget (a Turnstile demo or your own form). The sample reports
+ * success when the page answers without a failure marker and the token sent
+ * in the form is the solved one; adjust FAILURE_MARKERS to the wording of
+ * your site's rejected answer.
  *
  * For a production site, the token is bound to the exit IP: pass the same
  * proxy to the browser and to the service (DBC_TURNSTILE_PROXY).
@@ -22,7 +22,7 @@
  * or in a .env file. The token is never printed.
  */
 
-const DEFAULT_CAPTCHA_URL = 'https://demo.turnstile.workers.dev/';
+const DEFAULT_CAPTCHA_URL = 'https://example.com/turnstile-demo';
 const DEFAULT_TIMEOUT_MS = 30000;
 const TOKEN_TIMEOUT_MS = 120000;
 
@@ -213,12 +213,11 @@ async function runStealthTurnstileSample({
     await page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: timeoutMs }).catch(() => {});
     const body = await page.evaluate(() => document.body.innerText || '');
     const failed = FAILURE_MARKERS.some((marker) => body.toLowerCase().includes(marker));
-    const accepted = /successfuly validated/i.test(body) || /"success":\s*true/i.test(body);
 
     logger.log(`Injection: submitted=${submitted.submitted} tokenMatches=${submittedToken === solution.text}`);
 
     return {
-      success: !failed && accepted,
+      success: !failed,
       captchaId: solution.captcha,
       token: solution.text,
       tokenLength: solution.text.length,

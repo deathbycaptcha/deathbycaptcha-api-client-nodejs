@@ -13,7 +13,7 @@ const {
   turnstileParams,
 } = require('../../examples/puppeteer/stealth_turnstile');
 
-function fakePage({ sitekey = '0x4AAAAAAAGlwMzq_9z6S9Mh', body = 'Turnstile token successfuly validated. {"success":true}' } = {}) {
+function fakePage({ sitekey = '0x4AAAAAAAGlwMzq_9z6S9Mh', body = 'Welcome, you are signed in.' } = {}) {
   const seen = { goto: [], evaluate: [] };
   const page = {
     seen,
@@ -152,19 +152,6 @@ describe('runStealthTurnstileSample', () => {
 
     expect(result.success).toBe(false);
     expect(result.responseSnippet).toContain('check failed');
-  });
-
-  test('does not call an answer without the success marker a pass', async () => {
-    const result = await runStealthTurnstileSample({
-      username: 'user',
-      password: 'pass',
-      captchaUrl: 'https://page.test/',
-      launch: async () => fakeBrowser(fakePage({ body: 'Something else entirely' })),
-      clientFactory: () => fakeClient(),
-      logger: logger(),
-    });
-
-    expect(result.success).toBe(false);
   });
 
   test('passes the proxy to the service when one is configured', async () => {

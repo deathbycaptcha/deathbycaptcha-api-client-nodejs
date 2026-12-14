@@ -61,14 +61,13 @@ requests the token from DeathByCaptcha, writes it into
 `input[name="cf-turnstile-response"]` and submits the form the page already
 has. The token is never printed.
 
-The default target is Cloudflare's dummy-login demo
-(`https://demo.turnstile.workers.dev/`), a page published by Cloudflare for
-testing. It uses Cloudflare's testing keys, so the widget issues its own
-placeholder token and the demo's server-side validation always passes: the
-run proves the solve, the injection and the submit, and it checks that the
-token sent in the form is the one DeathByCaptcha returned. It does not prove
-that the site refused a wrong token, because a test key never does; a
-production key validates for real.
+The public sample ships a placeholder target
+(`https://example.com/turnstile-demo`): point `DBC_TURNSTILE_URL` at a page
+with a Turnstile widget, a demo page or your own form. The sample reads the
+widget's `data-sitekey`, solves, injects and submits, and reports success when
+the page answers without a failure marker and the token sent in the form is
+the solved one. `FAILURE_MARKERS` holds the wording the sample looks for; add
+your site's rejected answer to it.
 
 ### Run
 
@@ -86,7 +85,7 @@ this repository; `npm install` is enough.
 | --- | --- | --- |
 | `DBC_USERNAME` / `DBC_PASSWORD` | — | account credentials |
 | `DBC_AUTHTOKEN` | — | authtoken instead of username and password |
-| `DBC_TURNSTILE_URL` | the PHP demo | page with the widget |
+| `DBC_TURNSTILE_URL` | a placeholder | page with the widget |
 | `DBC_TURNSTILE_PROXY` | — | proxy for the solve, sent as `proxy` |
 | `DBC_TURNSTILE_PROXYTYPE` | `HTTP` | `HTTP`, `HTTPS`, `SOCKS4` or `SOCKS5` |
 | `DBC_PUPPETEER_HEADLESS` | `true` | set to `false` to watch the browser |

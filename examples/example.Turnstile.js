@@ -12,8 +12,8 @@ const token_from_panel = 'your-token-from-panel';   // DBC account authtoken
 const turnstile_params = JSON.stringify({
     'proxy': 'http://username:password@proxy.example:3128',
     'proxytype': 'HTTP',
-    'sitekey': '0x4AAAAAAAGlwMzq_9z6S9Mh',
-    'pageurl': 'https://clifford.io/demo/cloudflare-turnstile'
+    'sitekey': 'turnstile-sitekey',
+    'pageurl': 'https://example.com/turnstile-form'
 });
 
 // Death By Captcha Socket Client
