@@ -3,6 +3,10 @@
 ## Unreleased
 
 ### Added
+- Stealth + Turnstile sample (`examples/puppeteer/stealth_turnstile.js`)
+  with `puppeteer-extra-plugin-stealth`, unit tests, a live test against
+  the demo with server-side validation and a step in the Puppeteer CI
+  workflow.
 - Crawlee example (`examples/crawlee/`) with the solvers, a crawler
   built on the navigation hooks, unit tests, a live test and its CI
   workflow.

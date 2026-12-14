@@ -65,6 +65,7 @@ client.decode({captcha: 'path/to/captcha.jpg'}, (captcha) => {
     - [Featured Sample: Selenium reCAPTCHA v2](#featured-sample-selenium-recaptcha-v2)
     - [Featured Sample: Playwright reCAPTCHA v2](#-featured-sample-playwright-recaptcha-v2)
     - [Featured Sample: Puppeteer reCAPTCHA v2](#-featured-sample-puppeteer-recaptcha-v2)
+    - [Featured Sample: Stealth + Turnstile](#-featured-sample-stealth--turnstile)
     - [Example: n8n workflow](#-example-n8n-workflow)
     - [Example: Cypress test](#-example-cypress-test)
     - [Example: WebdriverIO test](#-example-webdriverio-test)
@@ -694,6 +695,36 @@ cp .env.sample .env
 # edit .env with DBC_USERNAME and DBC_PASSWORD
 node examples/puppeteer/recaptcha_v2_puppeteer.js
 ```
+
+See detailed usage in [examples/puppeteer/README.md](examples/puppeteer/README.md).
+
+### ⭐ Featured Sample: Stealth + Turnstile
+
+This repository includes a stealth Turnstile sample at:
+
+- `examples/puppeteer/stealth_turnstile.js`
+
+It launches `puppeteer-extra` with `puppeteer-extra-plugin-stealth`, reads the
+`data-sitekey` off the widget, requests a Cloudflare Turnstile token with
+`turnstile_params` (`type=12`), writes it into
+`input[name="cf-turnstile-response"]` and submits the form the page already
+has. The demo is Cloudflare's own and uses its testing keys: the widget
+issues its own placeholder token and the demo's validation always passes, so
+the run proves the solve, the injection and the submit; a production key
+validates for real.
+
+Quick run:
+
+```bash
+npm install
+cp .env.sample .env
+# edit .env with DBC_USERNAME and DBC_PASSWORD
+node examples/puppeteer/stealth_turnstile.js
+```
+
+Stealth makes the headless session look ordinary; it does not solve the
+challenge. For a production site the token is bound to the exit IP: pass the
+same proxy to the browser and to the service (`DBC_TURNSTILE_PROXY`).
 
 See detailed usage in [examples/puppeteer/README.md](examples/puppeteer/README.md).
 
