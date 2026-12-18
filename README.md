@@ -845,8 +845,8 @@ it exposes (`stagehand.context.pages()[0]`).
 
 - The helper reads `data-sitekey`, solves type 4, writes the token into
   `#g-recaptcha-response`, fires the widget callback and leaves the
-  submit and the success check to the caller, so the token never enters
-  the model's context.
+  submit and the success check to the caller, so the model is never
+  called while the token is in the page's response field.
 - The solve-and-inject half is tested live against Google's reCAPTCHA
   demo without a model key; `agent.js` shows the Stagehand init and
   `extract()` step, keeps the submit in code so the model never sees the

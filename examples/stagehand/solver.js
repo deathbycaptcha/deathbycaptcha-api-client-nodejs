@@ -6,8 +6,8 @@
  * The solvers are plain promises around the official client, and the page
  * helpers work over the page Stagehand exposes
  * (`stagehand.context.pages()[0]`) or any Playwright-compatible page with
- * `evaluate`, `locator` and `url`. That split lets the solve-and-inject
- * half run in tests without a model key.
+ * `evaluate` and `url`. That split lets the solve-and-inject half run in
+ * tests without a model key.
  *
  * The solve never submits the form and never reads a success check: the
  * caller decides what the page must show after the token is in place.
