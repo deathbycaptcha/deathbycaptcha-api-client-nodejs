@@ -74,6 +74,31 @@ code, and only after the page has accepted the token asks the model to
 read the confirmation with `stagehand.extract()`. Set
 `DBC_STAGEHAND_HEADLESS=false` to watch the browser.
 
+The constructor block, with the key read from the environment by
+Stagehand, never written into the file:
+
+```javascript
+const { Stagehand } = require('@browserbasehq/stagehand');
+
+const stagehand = new Stagehand({
+  env: 'LOCAL',
+  verbose: 0,
+  model: process.env.DBC_STAGEHAND_MODEL || 'gpt-4.1-mini',
+  localBrowserLaunchOptions: {
+    headless: process.env.DBC_STAGEHAND_HEADLESS !== 'false',
+  },
+});
+
+await stagehand.init();
+try {
+  const page = stagehand.context.pages()[0]
+    || await stagehand.context.newPage();
+  // navigate, solve, submit and check in code, then extract with the model
+} finally {
+  await stagehand.close();
+}
+```
+
 The key point is the split over the page:
 
 ```js
