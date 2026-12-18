@@ -3,6 +3,9 @@
 ## Unreleased
 
 ### Added
+- Stagehand example (`examples/stagehand/`) with the solvers, page
+  helpers over the Stagehand v3 page, a Playwright runner for the tested
+  half, the agent script, unit tests, a live test and its CI workflow.
 - Stealth + Turnstile sample (`examples/puppeteer/stealth_turnstile.js`)
   with `puppeteer-extra-plugin-stealth`, unit tests and a live test that
   reads the target page from `DBC_TURNSTILE_URL`.

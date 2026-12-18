@@ -70,6 +70,7 @@ client.decode({captcha: 'path/to/captcha.jpg'}, (captcha) => {
     - [Example: Cypress test](#-example-cypress-test)
     - [Example: WebdriverIO test](#-example-webdriverio-test)
     - [Example: Crawlee crawler](#-example-crawlee-crawler)
+    - [Example: Stagehand agent](#-example-stagehand-agent)
     - [reCAPTCHA Image-Based API — Deprecated (Types 2 & 3)](#recaptcha-image-based-api--deprecated-types-2--3)
     - [reCAPTCHA Token API (v2 & v3)](#recaptcha-token-api-v2--v3)
     - [reCAPTCHA v2 API FAQ](#recaptcha-v2-api-faq)
@@ -830,6 +831,37 @@ node examples/crawlee/crawler.js
 
 See the setup, the hooks and the limits in
 [examples/crawlee/README.md](examples/crawlee/README.md).
+
+---
+
+<a id="-example-stagehand-agent"></a>
+### 🎭 Example: Stagehand agent
+
+`examples/stagehand/` solves reCAPTCHA v2 from a [Stagehand](https://stagehand.dev)
+workflow through DeathByCaptcha. Stagehand v3 drives the page with
+natural language and code; the example keeps the model on navigation
+and reading, and runs the solve in a deterministic helper over the page
+it exposes (`stagehand.context.pages()[0]`).
+
+- The helper reads `data-sitekey`, solves type 4, writes the token into
+  `#g-recaptcha-response`, fires the widget callback and leaves the
+  submit and the success check to the caller, so the token never enters
+  the model's context.
+- The solve-and-inject half is tested live against Google's reCAPTCHA
+  demo without a model key; `agent.js` shows the Stagehand init and
+  `extract()` step, keeps the submit in code so the model never sees the
+  token in the page, and needs the reader's own `OPENAI_API_KEY`.
+- Runs on Stagehand v3: version 4 needs Node 22.18 and this repository
+  supports Node 20.
+
+```bash
+npm install
+node examples/stagehand/run.js        # tested half, no model key
+OPENAI_API_KEY=... node examples/stagehand/agent.js
+```
+
+See the setup, the Stagehand script and the limits in
+[examples/stagehand/README.md](examples/stagehand/README.md).
 
 ---
 
